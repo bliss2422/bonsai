@@ -160,7 +160,7 @@ var SK='bonsai_quiz';
 function lH(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){return {}}}
 function sH(h){try{localStorage.setItem(SK,JSON.stringify(h))}catch(e){}}
 function getDK(){var d=new Date();return d.getFullYear()+'.'+(d.getMonth()+1).toString().padStart(2,'0')+'.'+d.getDate().toString().padStart(2,'0')}
-function getTK(){var d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function getTK(){var d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')+':'+d.getSeconds().toString().padStart(2,'0')}
 function shuf(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ge(id){return document.getElementById(id)}
@@ -235,7 +235,7 @@ function showFin(){
   if(curWrong.length){
     var h=lH(),dk=getDK(),tk=getTK();
     if(!h[dk])h[dk]={};
-    h[dk][tk]=curWrong.slice(); sH(h);
+    var baseKey=tk; var cnt=1; while(h[dk][baseKey]){baseKey=tk+'_'+cnt;cnt++;} h[dk][baseKey]=curWrong.slice(); sH(h);
   }
   var tot=curSet.length,cor=tot-curWrong.length,pct=Math.round(cor/tot*100);
   ge('fIcon').textContent=pct>=80?'🎉':pct>=60?'😊':'💪';
